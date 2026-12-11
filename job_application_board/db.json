@@ -1,0 +1,55 @@
+{
+  "applications": [
+    {
+      "id": "1",
+      "company": "Doctolib",
+      "position": "Junior Frontend Engineer (React / TypeScript)",
+      "location": "Paris / Hybrid",
+      "salary": "40k - 45k €",
+      "status": "wishlist",
+      "appliedDate": "2026-12-02",
+      "jobUrl": "https://careers.doctolib.com"
+    },
+    {
+      "id": "2",
+      "company": "Qonto",
+      "position": "Frontend Developer - Web",
+      "location": "Paris / Remote",
+      "salary": "42k - 48k €",
+      "status": "applied",
+      "appliedDate": "2026-11-26",
+      "jobUrl": "https://qonto.com/en/careers"
+    },
+    {
+      "id": "3",
+      "company": "Back Market",
+      "position": "React Frontend Developer (Junior)",
+      "location": "Lyon / Remote",
+      "salary": "38k - 43k €",
+      "status": "interview",
+      "appliedDate": "2026-12-07",
+      "jobUrl": "https://www.backmarket.com/en/jobs"
+    },
+    {
+      "id": "4",
+      "company": "Alan",
+      "position": "Product Engineer (Frontend)",
+      "location": "Remote (France)",
+      "salary": "41k - 46k €",
+      "status": "applied",
+      "appliedDate": "2026-12-04",
+      "jobUrl": "https://alan.com/careers"
+    },
+    {
+      "id": "5",
+      "company": "BlaBlaCar",
+      "position": "Frontend Engineer - TypeScript & React",
+      "location": "Paris / Hybrid",
+      "salary": "39k - 44k €",
+      "status": "interview",
+      "appliedDate": "2026-11-12",
+      "jobUrl": "https://careers.blablacar.com"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

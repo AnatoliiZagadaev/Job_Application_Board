@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Job_Application_Board/job_application_board.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
