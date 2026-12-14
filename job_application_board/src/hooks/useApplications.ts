@@ -34,6 +34,7 @@ export const useApplications = () => {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadApplications();
   }, [loadApplications]);
 
@@ -42,7 +43,7 @@ export const useApplications = () => {
       const created = await createApplication(newApp);
       setApplications((prev) => [created, ...prev]);
     } catch (err) {
-      showTemporaryError('Не вдалося додати вакансію.');
+      showTemporaryError('Failed to add the job vacancy.');
       throw err;
     }
   };

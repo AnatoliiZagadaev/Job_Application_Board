@@ -8,7 +8,7 @@ import {
   ArrowLeft,
   ArrowRight,
 } from 'lucide-react';
-import type { ApplicationStatus, JobApplication } from '../types/application';
+import type{ ApplicationStatus, JobApplication } from '../types/application';
 
 interface ApplicationCardProps {
   application: JobApplication;
@@ -28,8 +28,8 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({
   const nextStatus =
     currentIndex < STATUS_ORDER.length - 1 ? STATUS_ORDER[currentIndex + 1] : null;
 
-  const formattedDate = application.createdAt
-    ? new Date(application.createdAt).toLocaleDateString('uk-UA', {
+  const formattedDate = application.appliedDate
+    ? new Date(application.appliedDate).toLocaleDateString('uk-UA', {
         day: '2-digit',
         month: 'short',
         year: 'numeric',
@@ -37,20 +37,19 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({
     : null;
 
   return (
-    <div className="bg-white p-4 rounded-xl shadow-xs border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all flex flex-col gap-3">
-      {/* Верхній блок: Посада, Компанія, Посилання та Видалення */}
-      <div className="flex items-start justify-between text-left gap-2">
+    <div className="bg-white p-4 rounded-xl shadow-2xs border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all flex flex-col gap-3">
+      <div className="flex items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-1.5">
             <h4 className="font-semibold text-slate-800 text-sm leading-snug">
               {application.position}
             </h4>
-            {application.url && (
+            {application.jobUrl && (
               <a
-                href={application.url}
+                href={application.jobUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Відкрити вакансію"
+                title="Open job posting"
                 className="text-slate-400 hover:text-indigo-600 transition-colors shrink-0"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -61,15 +60,15 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({
         </div>
 
         <button
+          type="button"
           onClick={() => onDelete(application.id)}
-          title="Видалити заявку"
+          title="Delete application"
           className="text-slate-400 hover:text-red-500 hover:bg-red-50 p-1.5 rounded-lg transition-colors shrink-0"
         >
           <Trash2 className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Деталі: Локація, Зарплата, Дата */}
       <div className="flex flex-wrap gap-1.5 text-xs text-slate-600">
         <span className="inline-flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-md">
           <MapPin className="w-3 h-3 text-slate-500" />
@@ -91,7 +90,6 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({
         )}
       </div>
 
-      {/* Навігація між етапами (<- / ->) */}
       <div className="pt-2.5 mt-auto border-t border-slate-100 flex items-center justify-between gap-2">
         <button
           type="button"
@@ -100,7 +98,7 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({
           className="flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-30 disabled:pointer-events-none transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          Back
+         Back
         </button>
 
         <button
@@ -109,7 +107,7 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({
           onClick={() => nextStatus && onStatusChange(application.id, nextStatus)}
           className="flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 disabled:opacity-30 disabled:pointer-events-none transition-colors"
         >
-         Further
+       Further
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>

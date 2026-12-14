@@ -6,9 +6,12 @@ export interface JobApplication {
   position: string;
   location: string;
   salary?: string;
-  url?: string;
+  jobUrl?: string;
   status: ApplicationStatus;
+  appliedDate?: string;
   createdAt?: string;
 }
 
 export type NewJobApplication = Omit<JobApplication, 'id'>;
+export type WorkModeFilter = 'all' | 'remote' | 'hybrid' | 'onsite';
+
