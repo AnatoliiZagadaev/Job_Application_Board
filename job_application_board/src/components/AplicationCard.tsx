@@ -26,7 +26,7 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({
       draggable
       onDragStart={() => onDragStart(application.id)}
       onDragEnd={onDragEnd}
-      className={`group bg-white p-4 rounded-xl border transition-all flex flex-col gap-3 cursor-grab active:cursor-grabbing ${
+      className={`group  text-left bg-white p-4 rounded-xl border transition-all flex flex-col gap-3 cursor-grab active:cursor-grabbing ${
         isDragging
           ? 'opacity-40 border-indigo-400 scale-[0.98] shadow-none'
           : 'shadow-2xs border-slate-200 hover:border-indigo-300 hover:shadow-md'
