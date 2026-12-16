@@ -1,5 +1,6 @@
 import React from 'react';
 import type { ApplicationStatus, JobApplication } from '../types/application';
+import { useKanbanDragAndDrop } from '../hooks/useKanbanDragAndDrop';
 import { KanbanColumn } from './KanbanColumn';
 
 interface ColumnConfig {
@@ -26,6 +27,8 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
   onStatusChange,
   onDelete,
 }) => {
+  const dnd = useKanbanDragAndDrop(onStatusChange);
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
       {COLUMNS.map((col) => (
@@ -35,6 +38,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
           status={col.status}
           accentColor={col.accentColor}
           applications={applications.filter((app) => app.status === col.status)}
+          dnd={dnd}
           onStatusChange={onStatusChange}
           onDelete={onDelete}
         />
@@ -42,3 +46,4 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
     </div>
   );
 };
+
